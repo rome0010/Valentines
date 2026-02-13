@@ -1,13 +1,487 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="tl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link rel="stylesheet" href="css/index.css">
-  <script src="js/index.js"></script>
-  <title>Valentine's </title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Valentine's Day!</title>
+    <style>
+        :root {
+            --primary-red: #ff4d6d;
+            --soft-pink: #fff0f3;
+            --dark-red: #c9184a;
+            --accent-pink: #ffccd5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffeef0 0%, #ffe0e6 50%, #ffd6e0 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background Hearts */
+        .bg-heart {
+            position: absolute;
+            color: rgba(255, 77, 109, 0.15);
+            font-size: 40px;
+            animation: floatBg 20s infinite linear;
+            pointer-events: none;
+        }
+
+        @keyframes floatBg {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.3;
+            }
+            90% {
+                opacity: 0.3;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .bg-heart:nth-child(1) { left: 10%; animation-delay: 0s; animation-duration: 18s; }
+        .bg-heart:nth-child(2) { left: 25%; animation-delay: 3s; animation-duration: 22s; }
+        .bg-heart:nth-child(3) { left: 40%; animation-delay: 6s; animation-duration: 20s; }
+        .bg-heart:nth-child(4) { left: 60%; animation-delay: 2s; animation-duration: 19s; }
+        .bg-heart:nth-child(5) { left: 75%; animation-delay: 8s; animation-duration: 21s; }
+        .bg-heart:nth-child(6) { left: 90%; animation-delay: 4s; animation-duration: 23s; }
+
+        /* Card Container */
+        .card-container {
+            perspective: 1500px;
+            z-index: 10;
+            width: 100%;
+            max-width: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            width: 100%;
+            max-width: 380px;
+            min-height: 720px;
+            background: linear-gradient(to bottom, #ffffff 0%, #fff9fa 100%);
+            border-radius: 25px;
+            box-shadow: 0 20px 60px rgba(255, 77, 109, 0.3);
+            text-align: center;
+            padding: 40px 30px;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            cursor: pointer;
+            border: 3px solid var(--accent-pink);
+            animation: cardEntrance 1s ease-out;
+            margin: 0 auto;
+        }
+
+        @keyframes cardEntrance {
+            from {
+                opacity: 0;
+                transform: translateY(-50px) rotateX(-15deg);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) rotateX(0);
+            }
+        }
+
+        .card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 80px rgba(255, 77, 109, 0.4);
+        }
+
+        /* Decorative Elements */
+        .card::before {
+            content: '💐';
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 40px;
+            animation: sway 3s ease-in-out infinite;
+        }
+
+        .card::after {
+            content: '🌹';
+            position: absolute;
+            bottom: -15px;
+            left: 20px;
+            font-size: 35px;
+            animation: sway 3s ease-in-out infinite;
+            animation-delay: 1.5s;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-10deg); }
+            50% { transform: rotate(10deg); }
+        }
+
+        /* Heart */
+        .heart {
+            color: var(--primary-red);
+            font-size: 100px;
+            margin: 10px 0 20px 0;
+            animation: beat 1.2s infinite alternate ease-in-out;
+            filter: drop-shadow(0 5px 15px rgba(255, 77, 109, 0.3));
+        }
+
+        @keyframes beat {
+            0% { 
+                transform: scale(1); 
+            }
+            100% { 
+                transform: scale(1.15); 
+            }
+        }
+
+        h1 {
+            color: var(--dark-red);
+            font-size: 26px;
+            margin-bottom: 15px;
+            font-weight: 600;
+            line-height: 1.4;
+        }
+
+        p {
+            color: #555;
+            line-height: 1.8;
+            font-size: 16px;
+            margin-bottom: 10px;
+        }
+
+        .message-hidden {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: linear-gradient(135deg, #fff5f5 0%, #ffe8ec 100%);
+            border-radius: 15px;
+            font-style: italic;
+            border: 2px dashed var(--primary-red);
+            animation: revealMessage 0.8s ease-out;
+            color: var(--dark-red);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* Photo Section */
+        .photo-section {
+            margin-top: 30px;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffe8ec 0%, #fff5f5 100%);
+            border-radius: 20px;
+            border: 3px solid var(--accent-pink);
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 100%;
+            max-width: 280px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(255, 77, 109, 0.3);
+            border: 4px solid white;
+            background: white;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            animation: fadeIn 1s ease-out;
+        }
+
+        .photo-caption {
+            margin-top: 15px;
+            color: var(--dark-red);
+            font-size: 14px;
+            font-style: italic;
+            text-align: center;
+        }
+
+        @keyframes revealMessage {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .btn {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: white;
+            border: none;
+            padding: 14px 30px;
+            border-radius: 30px;
+            font-weight: bold;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 25px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(255, 77, 109, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn:hover {
+            background: linear-gradient(135deg, #ff6b8a 0%, #d91e52 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(255, 77, 109, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        /* Falling Hearts Effect */
+        .floating-heart {
+            position: fixed;
+            color: var(--primary-red);
+            font-size: 30px;
+            pointer-events: none;
+            animation: fall linear forwards;
+            filter: drop-shadow(0 3px 8px rgba(255, 77, 109, 0.4));
+            z-index: 1000;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(0) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Sparkles */
+        .sparkle {
+            position: absolute;
+            color: #ffd700;
+            font-size: 20px;
+            animation: sparkle 2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes sparkle {
+            0%, 100% { 
+                opacity: 0; 
+                transform: scale(0) rotate(0deg);
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1) rotate(180deg);
+            }
+        }
+
+        .sparkle:nth-child(1) { top: 15%; left: 10%; animation-delay: 0s; }
+        .sparkle:nth-child(2) { top: 25%; right: 15%; animation-delay: 0.7s; }
+        .sparkle:nth-child(3) { bottom: 20%; left: 15%; animation-delay: 1.4s; }
+        .sparkle:nth-child(4) { bottom: 30%; right: 10%; animation-delay: 2.1s; }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            body {
+                padding: 10px;
+            }
+
+            .card {
+                width: 100%;
+                min-width: unset;
+                padding: 35px 25px;
+                min-height: 680px;
+            }
+
+            h1 {
+                font-size: 20px;
+            }
+
+            .heart {
+                font-size: 70px;
+            }
+
+            p {
+                font-size: 14px;
+            }
+
+            .btn {
+                padding: 12px 25px;
+                font-size: 15px;
+            }
+
+            .message-hidden {
+                padding: 18px;
+                font-size: 14px;
+            }
+
+            .card::before,
+            .card::after {
+                font-size: 30px;
+            }
+
+            .photo-frame {
+                max-width: 240px;
+            }
+
+            .photo-placeholder {
+                font-size: 14px;
+            }
+
+            .photo-placeholder .icon {
+                font-size: 40px;
+            }
+        }
+
+        @media (max-width: 360px) {
+            .card {
+                padding: 30px 20px;
+            }
+
+            h1 {
+                font-size: 18px;
+            }
+
+            .heart {
+                font-size: 60px;
+            }
+
+            .photo-frame {
+                max-width: 220px;
+            }
+            .heart img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    animation: beat 1.2s infinite alternate ease-in-out;
+}
+        }
+    </style>
 </head>
 <body>
-	<h1>Valentine's </h1>
+    <!-- Background floating hearts -->
+    <div class="bg-heart">💕</div>
+    <div class="bg-heart">💖</div>
+    <div class="bg-heart">💗</div>
+    <div class="bg-heart">💝</div>
+    <div class="bg-heart">💕</div>
+    <div class="bg-heart">💖</div>
+
+    <div class="card-container">
+        <div class="card" id="card">
+            <!-- Sparkles -->
+            <div class="sparkle">✨</div>
+            <div class="sparkle">✨</div>
+            <div class="sparkle">✨</div>
+            <div class="sparkle">✨</div>
+
+<div class="heart">
+    <img src="w.png" alt="Heart" style="width: 100px; height: 100px;">
+</div>
+            <p>Sakto na ang saimong pag-padangat para maging espesyal ang kada aldaw ko.</p>
+            
+            <button class="btn" onclick="revealMessage()">
+                <span style="position: relative; z-index: 1;">Paki-pindot po hehe </span>
+            </button>
+
+            <div id="secretMessage" class="message-hidden">
+                "Dae ko man pirming masabi ni, pero ika ang pinakamagayon na nangyari sa buhay ko. Happy Valentine's Day! I love you so much! 💕🌹"
+            </div>
+
+            <!-- Photo Section -->
+            <div class="photo-section">
+                <div class="photo-frame">
+                    <!-- Palitan mo ang src ng picture ninyo -->
+                    <img src="1.jpg" alt="Tayo ">
+                </div>
+                <div class="photo-caption">Cutety</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let messageRevealed = false;
+
+        function revealMessage() {
+            const msg = document.getElementById('secretMessage');
+            
+            if (!messageRevealed) {
+                msg.style.display = 'block';
+                createHearts();
+                messageRevealed = true;
+                
+                // Change button text
+                const btn = document.querySelector('.btn span');
+                btn.textContent = 'I Love You Love! ';
+            }
+        }
+
+        function createHearts() {
+            const heartSymbols = ['❤️', '💕', '💖', '💗', '💝', '💓'];
+            
+            for (let i = 0; i < 25; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.classList.add('floating-heart');
+                    heart.innerHTML = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                    heart.style.left = Math.random() * 100 + 'vw';
+                    heart.style.top = '-50px';
+                    heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                    heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+                    document.body.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 6000);
+                }, i * 100);
+            }
+        }
+
+        // Random sparkle effect on card hover
+        const card = document.getElementById('card');
+        card.addEventListener('mouseenter', function() {
+            const sparkles = document.querySelectorAll('.sparkle');
+            sparkles.forEach(sparkle => {
+                sparkle.style.color = ['#ffd700', '#ff69b4', '#00ffff'][Math.floor(Math.random() * 3)];
+            });
+        });
+    </script>
 </body>
 </html>
